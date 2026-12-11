@@ -21,7 +21,7 @@
  * @note For more information regarding the Enhanced Universal Serial Communication Interface (eUSCI),
  * refer to the MSP432Pxx Microcontrollers Technical Reference Manual
  *
- * @author
+ * @author Napat Sungkamee
  *
  */
 
@@ -32,6 +32,36 @@
 #include <string.h>
 #include "msp.h"
 #include "Clock.h"
+
+/**
+ * @brief Specifies the size of the buffer used for the BLE UART module
+ */
+#define BLE_UART_BUFFER_SIZE 128
+
+/**
+ * @brief Carriage return character
+ */
+#define CR   0x0D
+/**
+ * @brief Line feed character
+ */
+#define LF   0x0A
+/**
+ * @brief Back space character
+ */
+#define BS   0x08
+/**
+ * @brief escape character
+ */
+#define ESC  0x1B
+/**
+ * @brief space character
+ */
+#define SP   0x20
+/**
+ * @brief delete character
+ */
+#define DEL  0x7F
 
 void BLE_UART_Init();
 
@@ -46,5 +76,14 @@ void BLE_UART_OutString(char *pt);
 uint8_t Check_BLE_UART_Data(char BLE_UART_Data_Buffer[], char *data_string);
 
 void BLE_UART_Reset();
+
+/**
+ * @brief Reads one 5-byte Controller packet (Task 6.2).
+ *
+ * @param buffer_pointer Pointer to the buffer that stores the packet.
+ *
+ * @return None
+ */
+void BLE_UART_InPacket(char *buffer_pointer);
 
 #endif /* INC_BLE_UART_H_ */
